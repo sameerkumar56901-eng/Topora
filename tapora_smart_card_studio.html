@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAPORA | Smart Card Studio</title>
+<style>
+:root{--gold:#d7b45a;--bg:#090a0c;--panel:#14161a;--panel2:#1b1e23;--text:#f5f3ed;--muted:#a5a6aa;--line:#2b2e34;--green:#20b46a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{padding:24px clamp(18px,5vw,60px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-weight:900;letter-spacing:4px;color:var(--gold);font-size:24px}.tag{font-size:11px;letter-spacing:2px;color:var(--muted)}
+main{max-width:1150px;margin:0 auto;padding:30px 18px 60px}.intro{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:24px}.intro h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:6px 0 10px}.intro p{color:var(--muted);max-width:620px;margin:0}.pill{border:1px solid #4a4027;color:var(--gold);padding:7px 12px;border-radius:30px;font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.panel h2{margin:0 0 18px;font-size:18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted)}input,textarea{width:100%;background:#0c0d10;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--gold)}textarea{resize:vertical;min-height:70px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}.primary{background:var(--gold);color:#14120c}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#3a1d20;color:#ffb8bd;border:1px solid #63343a}
+.customers{margin-top:20px}.customer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.customer:last-child{border-bottom:0}.customer strong{display:block}.customer small{color:var(--muted)}.customer button{padding:8px 11px;font-size:12px}
+.preview-wrap{display:flex;justify-content:center;padding:10px 0}.phone{width:100%;max-width:330px;border:1px solid #34373c;background:#0b0c0e;border-radius:28px;padding:18px;min-height:460px}.phonehead{text-align:center;padding:25px 10px 18px}.avatar{width:65px;height:65px;border-radius:50%;margin:0 auto 15px;background:#25221a;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:22px}.phone h3{margin:0;font-size:22px}.phone .bio{color:#aaa;font-size:13px;margin:7px 0 20px}.linkbtn{display:flex;align-items:center;gap:12px;background:#191b1f;border:1px solid #2c2e32;border-radius:12px;padding:14px;margin:10px 0;text-decoration:none;color:#f5f3ed;font-weight:600}.linkbtn .emoji{font-size:20px}.foot{text-align:center;color:#666;font-size:10px;letter-spacing:2px;margin-top:25px}.hint{color:var(--muted);font-size:12px;margin-top:14px}.empty{color:var(--muted);padding:18px 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:20px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TAPORA</div><div class="tag">TAP. CONNECT. GROW.</div></div><div class="pill">SMART CARD STUDIO · MVP</div></header>
+<main>
+<section class="intro"><div><div class="tag">YOUR DIGITAL BUSINESS CARD PLATFORM</div><h1>One dashboard.<br><span style="color:var(--gold)">Every customer card.</span></h1><p>Create customer profiles with review, WhatsApp and Maps links. Each NFC card points to its own profile page, and you can update links later without rewriting the card.</p></div></section>
+<div class="layout">
+<section class="panel">
+<h2 id="formTitle">Create a customer profile</h2>
+<form id="profileForm">
+<div class="formgrid">
+<div class="field"><label for="business">Business name *</label><input id="business" required placeholder="e.g. The Royal Cafe"></div>
+<div class="field"><label for="owner">Contact / owner name</label><input id="owner" placeholder="e.g. Rahul"></div>
+<div class="field full"><label for="bio">Short description</label><input id="bio" placeholder="Fresh coffee, great food and friendly service"></div>
+<div class="field full"><label for="review">Google review link</label><input id="review" type="url" placeholder="https://g.page/r/.../review"></div>
+<div class="field"><label for="whatsapp">WhatsApp number (with country code)</label><input id="whatsapp" inputmode="numeric" placeholder="919876543210"></div>
+<div class="field"><label for="maps">Google Maps link</label><input id="maps" type="url" placeholder="https://maps.app.goo.gl/..."></div>
+<div class="field full"><label for="instagram">Instagram profile (optional)</label><input id="instagram" type="url" placeholder="https://instagram.com/yourbusiness"></div>
+</div>
+<div class="actions"><button class="primary" type="submit" id="saveBtn">Save customer profile</button><button class="secondary" type="button" id="clearBtn">Clear form</button></div>
+<p class="hint">Prototype saves profiles in this browser on this device. For a live multi-user system, we’ll connect a database and hosting next.</p>
+</form>
+<div class="customers"><h2 style="margin-top:28px">Your customers</h2><div id="customerList"><div class="empty">No profiles yet. Add your first business above.</div></div></div>
+</section>
+<section class="panel">
+<h2>Live profile preview</h2><div class="preview-wrap"><div class="phone"><div class="phonehead"><div class="avatar" id="avatar">T</div><h3 id="pvBusiness">Your Business Name</h3><div id="pvBio" class="bio">Tap. Connect. Grow.</div></div><div id="pvLinks"></div><div class="foot">POWERED BY TAPORA</div></div></div>
+<p class="hint">Preview updates as you type. Tap buttons in a real published profile to open the customer's links.</p>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['business','owner','bio','review','whatsapp','maps','instagram'];
+let profiles=JSON.parse(localStorage.getItem('tapora_profiles')||'[]'), editing=null;
+function values(){let o={};fields.forEach(k=>o[k]=$(k).value.trim());return o}
+function slug(s){return (s||'business').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function save(){localStorage.setItem('tapora_profiles',JSON.stringify(profiles))}
+function clear(){fields.forEach(k=>$(k).value='');editing=null;$('formTitle').textContent='Create a customer profile';$('saveBtn').textContent='Save customer profile';preview()}
+function link(label,emoji,url){if(!url)return '';return `<a class="linkbtn" href="${url}" target="_blank" rel="noopener"><span class="emoji">${emoji}</span><span>${label}</span><span style="margin-left:auto;color:#aaa">↗</span></a>`}
+function preview(){let v=values();$('pvBusiness').textContent=v.business||'Your Business Name';$('pvBio').textContent=v.bio||'Tap. Connect. Grow.';$('avatar').textContent=(v.business||'T').trim().charAt(0).toUpperCase();let wa=v.whatsapp.replace(/\D/g,'');if(wa&&!wa.startsWith(' '))wa='https://wa.me/'+wa;let links=link('Leave a Google Review','⭐',v.review)+link('Chat on WhatsApp','🟢',wa)+link('Find us on Google Maps','📍',v.maps)+link('Follow on Instagram','📸',v.instagram);$('pvLinks').innerHTML=links||'<p class="hint">Add a link to preview a button.</p>'}
+fields.forEach(k=>$(k).addEventListener('input',preview));
+function render(){let list=$('customerList');if(!profiles.length){list.innerHTML='<div class="empty">No profiles yet. Add your first business above.</div>';return}list.innerHTML=profiles.map((p,i)=>`<div class="customer"><div><strong>${esc(p.business)}</strong><small>tapora profile · ${slug(p.business)}</small></div><div><button class="secondary" onclick="editProfile(${i})">Edit</button> <button class="danger" onclick="deleteProfile(${i})">Delete</button></div></div>`).join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.editProfile=i=>{let p=profiles[i];fields.forEach(k=>$(k).value=p[k]||'');editing=i;$('formTitle').textContent='Edit customer profile';$('saveBtn').textContent='Update profile';preview();window.scrollTo({top:0,behavior:'smooth'})}
+window.deleteProfile=i=>{if(confirm('Delete this customer profile from this browser?')){profiles.splice(i,1);save();render()}}
+$('profileForm').addEventListener('submit',e=>{e.preventDefault();let p=values();if(editing===null)profiles.push(p);else profiles[editing]=p;save();render();clear();alert('Profile saved in this browser. For now, its public page URL is not live yet.')});
+$('clearBtn').addEventListener('click',clear);preview();render();
+</script>
+</body>
+</html>
